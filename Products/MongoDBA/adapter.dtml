@@ -1,0 +1,677 @@
+<dtml-var manage_page_header>
+<dtml-var manage_tabs>
+
+<p class="form-help">
+	MongoDBA connects to the MongoDB specified by <em>Client</em> using <em>Authentication</em>.
+	Once you are connected to a MongoDB, all available <em>Databases</em> are listed.
+	After you connect to a database as well, their available collections are listed.
+	Finally, with a collection connected, too, you have established proper access.
+</p>
+
+
+<section id="mongodba_status">
+
+	<h3>Status</h3>
+
+	<form action="&dtml-URL1;" method="post" enctype="multipart/form-data">
+		<table class="form" cellspacing="0" cellpadding="2" border="0">
+
+			<!-- ----------------------------------------- -->
+
+			<tr class="form-section">
+				<th colspan="2">Client</th>
+			</tr>
+
+			<tr class="form-field">
+				<th><div class="form-label">Client Status</div></th>
+
+
+
+				<dtml-if is_host_connected>
+					<td class="status_connected"><div class="form-element">connected</div></td>
+				<dtml-elif "1 == 0">
+					<td class="status_error"><div class="form-element">error</div></td>
+				<dtml-else>
+					<td class="status_not_connected"><div class="form-element">not connected</div></td>
+				</dtml-if>
+
+
+
+			</tr>
+
+			<tr class="form-field">
+				<th><div class="form-label">Connection String</div></th>
+				<td><div class="form-element"><dtml-var get_connection_string></div></td>
+			</tr>
+
+			<!-- ----------------------------------------- -->
+
+			<tr class="form-section">
+				<th colspan="2">Database</th>
+			</tr>
+
+			<tr class="form-field">
+				<th><div class="form-label">Database Status</div></th>
+
+
+
+				<dtml-if is_database_connected>
+					<td class="status_connected"><div class="form-element">connected</div></td>
+				<dtml-elif "database_binding == 'none'">
+					<td class="status_none"><div class="form-element">not configured</div></td>
+				<dtml-elif "1 == 0">
+					<td class="status_error"><div class="form-element">error</div></td>
+				<dtml-else>
+					<td class="status_not_connected"><div class="form-element">not connected</div></td>
+				</dtml-if>
+
+
+
+			</tr>
+
+			<tr class="form-field">
+				<th><div class="form-label">Database Name</div></th>
+				<td><div class="form-element"><dtml-var database_name></div></td>
+			</tr>
+
+			<!-- ----------------------------------------- -->
+
+			<tr class="form-section">
+				<th colspan="2">Collection</th>
+			</tr>
+
+			<tr class="form-field">
+				<th><div class="form-label">Collection Status</div></th>
+
+
+
+				<dtml-if is_collection_connected>
+					<td class="status_connected"><div class="form-element">connected</span></div>
+				<dtml-elif "collection_binding == 'none'">
+					<td class="status_none"><div class="form-element">not configured</span></div>
+				<dtml-elif "1 == 0">
+					<td class="status_error"><div class="form-element">error</span></div>
+				<dtml-else>
+					<td class="status_not_connected"><div class="form-element">not connected</span></div>
+				</dtml-if>
+
+
+
+			</tr>
+
+			<tr class="form-field">
+				<th><div class="form-label">Collection Name</div></th>
+				<td><div class="form-element"><dtml-var collection_name></div></td>
+			</tr>
+
+			<!-- ----------------------------------------- -->
+
+			<tr class="form-buttons">
+				<td colspan="3">
+					<div class="form-element">
+						<input class="form-element" type="submit" name="connect:method" value="Connect" />
+						<input class="form-element" type="submit" name="disconnect:method" value="Disconnect" />
+						<input class="form-element" type="submit" name="reconnect:method" value="Reconnect" />
+					</div>
+				</td>
+			</tr>
+
+		</table>
+	</form>
+
+</section>
+
+
+<section id="mongodba_config">
+
+	<h3>Configuration</h3>
+
+	<form action="&dtml-URL1;" method="post" enctype="multipart/form-data">
+		<table class="form" cellspacing="0" cellpadding="2" border="0">
+
+			<!-- ----------------------------------------------------------------------- -->
+
+			<tr class="form-section">
+				<th colspan="2">Automation</th>
+			</tr>
+
+			<tr class="form-field">
+				<th>
+					<div class="form-label">
+						<label for="automatically_connect_on_startup_false">Startup</label>
+					</div>
+				</th>
+				<td>
+					<div class="form-element">
+						<div>
+							<label>
+								<input type="checkbox" id="automatically_connect_on_startup_false" name="automatically_connect_on_startup" value="false"<dtml-if automatically_connect_on_startup> checked</dtml-if>>
+								<span>Automatically connect when the Zope server is started.</span>
+							</label>
+						</div>
+						<!--
+						<div>
+							<label>
+								<input type="checkbox" id="automatically_connect_on_query_true" name="automatically_connect_on_query" value="true"<dtml-if automatically_connect_on_query> checked</dtml-if>>
+								<span>Automatically connect if queried and not connected.</span>
+							</label>
+						</div>
+						-->
+					</div>
+				</td>
+			</tr>
+
+			<!-- ----------------------------------------------------------------------- -->
+
+			<tr class="form-section">
+				<th colspan="2">Client</th>
+			</tr>
+
+			<tr class="form-field">
+				<th>
+					<div class="form-label">
+						<label for="client_host">Host</label>
+					</div>
+				</th>
+				<td>
+					<div class="form-element">
+						<input type="text" id="client_host" name="client_host" value="<dtml-var client_host>" placeholder="<dtml-var client_host>">
+					</div>
+				</td>
+			</tr>
+
+			<tr class="form-field">
+				<th>
+					<div class="form-label">
+						<label for="client_port">Port</label>
+					</div>
+				</th>
+				<td>
+					<div class="form-element">
+						<input type="number" id="client_port" name="client_port" value="<dtml-var client_port>" placeholder="<dtml-var client_port>">
+					</div>
+				</td>
+			</tr>
+
+			<!-- ----------------------------------------------------------------------- -->
+
+			<!--
+			<tr class="form-section">
+				<th colspan="2">Authentication</th>
+			</tr>
+
+			<tr class="form-field">
+				<th>
+					<div class="form-label">
+						<label for="authentication_active_false">Authentication</label>
+					</div>
+				</th>
+				<td>
+					<div class="form-element">
+						<div>
+							<label>
+								<input type="radio" id="authentication_active_false" name="authentication_active" value="false"<dtml-if "not(authentication_active)"> checked</dtml-if>>
+								<span>do not use Authentication</span>
+							</label>
+						</div>
+						<div>
+							<label>
+								<input type="radio" id="authentication_active_true" name="authentication_active" value="true"<dtml-if "authentication_active"> checked</dtml-if>>
+								<span>use Authentication with specified Mechanism</span>
+							</label>
+						</div>
+					</div>
+				</td>
+			</tr>
+
+			<tr class="form-field">
+				<th>
+					<div class="form-label">
+						<label for="authentication_mechanism">Mechanism</label>
+					</div>
+				</th>
+				<td>
+					<div class="form-element">
+						<select id="authentication_mechanism" name="authentication_mechanism">
+							<dtml-in authentication_mechanisms prefix="authentication_mechanism">
+								<option value="<dtml-var authentication_mechanism_key>"><dtml-var authentication_mechanism_item></option>
+							</dtml-in>
+						</select>
+					</div>
+				</td>
+			</tr>
+
+			<tr class="form-field">
+				<th>
+					<div class="form-label">
+						<label for="authentication_source">Source</label>
+					</div>
+				</th>
+				<td>
+					<div class="form-element">
+						<input type="text" id="authentication_source" name="authentication_source" value="<dtml-var authentication_source>">
+					</div>
+				</td>
+			</tr>
+
+			<tr class="form-field">
+				<th>
+					<div class="form-label">
+						<label for="authentication_username">Username</label>
+					</div>
+				</th>
+				<td>
+					<div class="form-element">
+						<input type="text" id="authentication_username" name="authentication_username" value="<dtml-var authentication_username>">
+					</div>
+				</td>
+			</tr>
+
+			<tr class="form-field">
+				<th>
+					<div class="form-label">
+						<label for="authentication_password">Password</label>
+					</div>
+				</th>
+				<td>
+					<div class="form-element">
+						<input type="text" id="authentication_password" name="authentication_password" value="<dtml-var authentication_password>">
+					</div>
+				</td>
+			</tr>
+			-->
+
+			<!--
+			<tr class="form-field">
+				<th>
+					<div class="form-label">
+						<label for="automatically_connect_on_query_false">Authentication</label>
+					</div>
+				</th>
+				<td>
+					<div class="form-element">
+						<div>
+							<label>
+								<input type="radio" id="automatically_connect_on_query_false" name="automatically_connect_on_query" value="false"<dtml-if "not(automatically_connect_on_query)"> checked</dtml-if>>
+								<span>do not use Authentication</span>
+							</label>
+						</div>
+						<div>
+							<label>
+								<input type="radio" id="automatically_connect_on_query_true" name="automatically_connect_on_query" value="true"<dtml-if "automatically_connect_on_query"> checked</dtml-if>>
+								<span>use Authentication with specified Mechanism</span>
+							</label>
+						</div>
+					</div>
+				</td>
+			</tr>
+			-->
+
+			<!-- ----------------------------------------------------------------------- -->
+
+			<tr class="form-section">
+				<th colspan="2">Database</th>
+			</tr>
+
+			<tr class="form-field">
+				<th rowspan="3">
+					<div class="form-label">
+						<label for="destination">Database Binding</label>
+					</div>
+				</th>
+				<td>
+					<div class="form-element">
+						<label>
+							<input type="radio" id="database_binding_none" name="database_binding" value="none"<dtml-if "database_binding == 'none'"> checked</dtml-if>>
+							<span>do not bind to a Database</span>
+						</label>
+					</div>
+				</td>
+			</tr>
+
+			<tr class="form-field">
+				<td>
+					<div class="form-element">
+						<label>
+							<input type="radio" id="database_binding_default" name="database_binding" value="default"<dtml-if "database_binding == 'default'"> checked</dtml-if>>
+							<span>bind to the default Database</span>
+						</label>
+					</div>
+				</td>
+			</tr>
+
+			<tr class="form-field">
+				<td>
+					<div class="form-element">
+						<label>
+							<input type="radio" id="database_binding_named" name="database_binding" value="named"<dtml-if "database_binding == 'named'"> checked</dtml-if>>
+							<span>bind to the named Database</span>
+						</label>
+					</div>
+				</td>
+			</tr>
+
+			<tr class="form-field">
+				<th>
+					<div class="form-label">
+						<label for="database_name">Database Name</label>
+					</div>
+				</th>
+				<td>
+					<div class="form-element">
+						<input type="text" id="database_name" name="database_name" value="<dtml-var database_name>" placeholder="<dtml-var database_name>">
+					</div>
+				</td>
+			</tr>
+
+			<tr class="form-field">
+				<th>
+					<div class="form-label">
+						<label for="database_name">Available Databases</label>
+					</div>
+				</th>
+				<td>
+					<div class="form-element">
+						<dtml-if is_host_connected>
+							<dtml-try>
+								<ul class="selection" data-destination="database_name">
+									<dtml-in "get_client().list_database_names()">
+										<li><a href="#" onclick="return select('database_name', '<dtml-var sequence-item>', 'database_binding_named', 'collection_binding_none', 'collection_name');"><dtml-var sequence-item></a></li>
+									</dtml-in>
+								</ul>
+							<dtml-except>
+								<em>An error occurred, while retrieving list of database names.</em>
+								<code>Error type: <dtml-var error_type></code>
+								<code>Error value: <dtml-var error_value></code>
+							</dtml-try>
+						<dtml-else>
+							<em>Please first connect to MongoDB</em>
+						</dtml-if>
+					</div>
+				</td>
+			</tr>
+
+			<!-- ----------------------------------------------------------------------- -->
+
+			<tr class="form-section">
+				<th colspan="2">Collection</th>
+			</tr>
+
+			<tr class="form-field">
+				<th>
+					<div class="form-label">
+						<label for="destination">Collection Binding</label>
+					</div>
+				</th>
+				<td>
+					<div class="form-element">
+						<div>
+							<label>
+								<input type="radio" id="collection_binding_none" name="collection_binding" value="none"<dtml-if "collection_binding == 'none'"> checked</dtml-if>>
+								<span>do not bind to a Collection</span>
+							</label>
+						</div>
+						<div>
+							<label>
+								<input type="radio" id="collection_binding_named" name="collection_binding" value="named"<dtml-if "collection_binding == 'named'"> checked</dtml-if>>
+								<span>bind to the named Collection</span>
+							</label>
+						</div>
+					</div>
+				</td>
+			</tr>
+
+			<tr class="form-field">
+				<th>
+					<div class="form-label">
+						<label for="collection_name">Collection Name</label>
+					</div>
+				</th>
+				<td>
+					<div class="form-element">
+						<input type="text" id="collection_name" name="collection_name" value="<dtml-var collection_name>" placeholder="<dtml-var collection_name>">
+					</div>
+				</td>
+			</tr>
+
+			<tr class="form-field">
+				<th>
+					<div class="form-label">
+						<label for="collection_name">Available Collections</label>
+					</div>
+				</th>
+				<td>
+					<div class="form-element">
+						<dtml-if is_database_connected>
+							<dtml-try>
+								<ul class="selection">
+									<dtml-in "get_database().list_collection_names()">
+										<li><a href="#" onclick="return select('collection_name', '<dtml-var sequence-item>', 'collection_binding_named');"><dtml-var sequence-item></a></li>
+									</dtml-in>
+								</ul>
+							<dtml-except>
+								<em>An error occurred, while retrieving list of collection names.</em>
+								<code>Error type: <dtml-var error_type></code>
+								<code>Error value: <dtml-var error_value></code>
+							</dtml-try>
+						<dtml-else>
+							<em>Please first connect a database</em>
+						</dtml-if>
+					</div>
+				</td>
+			</tr>
+
+			<!-- ----------------------------------------------------------------------- -->
+
+			<tr class="form-buttons">
+				<td colspan="2">
+					<div class="form-element">
+						<input class="form-element" type="submit" name="configure:method" value="Save Changes" />
+						&nbsp;
+					</div>
+				</td>
+			</tr>
+
+
+		</table>
+
+	</form>
+
+</section>
+
+
+<style>
+
+	table.form td.status_error .form-element,
+	table.form td.status_none .form-element,
+	table.form td.status_not_connected .form-element,
+	table.form td.status_connected .form-element {
+		align-items: baseline;
+		display: flex;
+		justify-content: space-between;
+	}
+
+		table.form td.status_error .form-element::after,
+		table.form td.status_none .form-element::after,
+		table.form td.status_not_connected .form-element::after,
+		table.form td.status_connected .form-element::after {
+			border-radius: 50%;
+			border: 1px solid hsl(0, 0%, 61.80%);
+			box-shadow:
+				0.1459rem 0.1459rem 0.3820rem hsla(0, 0%, 38.20%, 0.1459),
+				inset 1px 1px 2px #fff,
+				inset -1px -1px 2px rgba(0, 0, 0, 0.3820);
+			content: "";
+			display: inline-block;
+			height: 1rem;
+			width: 1rem;
+		}
+
+		table.form td.status_error .form-element::after {
+			background: rgb(85.41%, 0%, 0%);
+		}
+
+		table.form td.status_none .form-element::after {
+			background: #e2e2e2;
+		}
+
+		table.form td.status_not_connected .form-element::after {
+			background: rgb(61.80%, 0%, 0%);
+		}
+
+		table.form td.status_connected .form-element::after {
+			background: rgb(0%, 85.41%, 23.61%);
+		}
+
+	section {
+		margin-top: 2.6180rem;
+	}
+
+	div.form-section {
+		background: #999;
+		color: #fff;
+		font-weight: bold;
+	}
+
+	table.form {
+		/*table-layout: fixed;*/
+		width: 46.9787rem;
+	}
+
+		table.form th,
+		table.form td {
+			background: #f1f1f1;
+			padding: 0 1rem;
+			line-height: 2rem;
+			text-align: left;
+			vertical-align: baseline;
+		}
+
+		table.form tbody {
+			margin-top: 1rem;
+		}
+
+		table.form tr.form-section th,
+		table.form tr.form-section td {
+			background: linear-gradient(to right, #808080, #999);
+			color: #fff;
+			font-weight: bold;
+			text-transform: uppercase;
+		}
+
+			table.form * + tr.form-section th,
+			table.form * + tr.form-section td {
+				border-top: 0.2361rem solid #fff;
+			}
+
+		table.form tr.form-buttons {
+		}
+
+			table.form tr.form-buttons th,
+			table.form tr.form-buttons td {
+				background: linear-gradient(to right, #f1f1f1, #d3d3d3);
+				border-top: 0.2361rem solid #fff;
+				line-height: 2.6180rem;
+			}
+
+	#mongodba_status tr.form-field th,
+	#mongodba_config tr.form-field th {
+		width: 38.20%;
+	}
+
+	#mongodba_status tr.form-field td,
+	#mongodba_config tr.form-field td {
+		width: 61.80%;
+	}
+
+	ul.selection {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.2361rem;
+		line-height: 1rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+		ul.selection a {
+			background: #fff;
+			border: 1px solid hsl(0, 0%, 61.80%);
+			border-radius: 4px;
+			box-shadow: 0.1459rem 0.1459rem 0.3820rem hsla(0, 0%, 38.20%, 0.1459);
+			color: #000;
+			display: inline-block;
+			padding: 0.2361rem 0.6180rem;
+			text-decoration: none;
+			transition: 0.1456s all;
+		}
+
+			ul.selection a:hover {
+				background: #000;
+				border-color: #000;
+				color: #fff;
+				transition: 0.0902s all;
+			}
+
+	.form input[type="text"] {
+		background: #fff;
+		border: 1px solid hsl(0, 0%, 61.80%);
+		border-radius: 4px;
+		box-shadow: inset 1px 1px 2px hsla(0, 0%, 38.20%, 0.3820);
+		color: #000;
+		display: inline-block;
+		padding: 0.2361rem 0.6180rem;
+		width: 100%;
+	}
+
+	.form input[type="number"] {
+		background: #fff;
+		border: 1px solid hsl(0, 0%, 61.80%);
+		border-radius: 4px;
+		box-shadow: inset 1px 1px 2px hsla(0, 0%, 38.20%, 0.3820);
+		color: #000;
+		display: inline-block;
+		padding: 0.2361rem 0 0.2361rem 0.6180rem;
+		width: 6.8541rem;
+	}
+
+	.form a.button,
+	.form button,
+	.form input[type="button"],
+	.form input[type="submit"],
+	.form input[type="reset"] {
+		background: linear-gradient(to bottom, #f1f1f1, #e2e2e2);
+		border: 1px solid hsl(0, 0%, 61.80%);
+		border-radius: 4px;
+		box-shadow:
+			0.1459rem 0.1459rem 0.3820rem hsla(0, 0%, 38.20%, 0.1459),
+			inset 1px 1px 2px #fff,
+			inset -1px -1px 2px rgba(0, 0, 0, 0.3820);
+		color: #000;
+		display: inline-block;
+		font-weight: bold;
+		padding: 0.3820rem 0.6180rem;
+	}
+
+</style>
+
+
+<script>
+
+	function select(destination_id, value, option_id, radio_id, input_id) {
+		var element = document.getElementById(destination_id);
+		element.value = value;
+		document.getElementById(option_id).checked = true;
+		if (radio_id !== undefined) {
+			document.getElementById(radio_id).checked = true;
+		}
+		if (input_id !== undefined) {
+			document.getElementById(input_id).value = '';
+		}
+		return false;
+	}
+
+</script>
+
+
+<dtml-var manage_page_footer>
