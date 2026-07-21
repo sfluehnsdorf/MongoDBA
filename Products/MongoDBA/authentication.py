@@ -2,7 +2,7 @@
 
 
 from AccessControl.SecurityInfo import ClassSecurityInfo
-from Globals import InitializeClass
+from AccessControl.class_init import InitializeClass
 
 
 # =============================================================================

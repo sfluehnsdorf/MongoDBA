@@ -5,7 +5,8 @@ from logging import getLogger
 from urllib import quote
 
 from AccessControl.SecurityInfo import ClassSecurityInfo
-from Globals import DTMLFile, InitializeClass
+from AccessControl.class_init import InitializeClass
+from App.special_dtml import DTMLFile
 from OFS.PropertyManager import PropertyManager
 from OFS.role import RoleManager
 from OFS.SimpleItem import SimpleItem
@@ -65,7 +66,7 @@ InitializeClass(MongoDBA)
 # =============================================================================
 
 
-add_MongoDBA_form = DTMLFile('add', globals())
+add_MongoDBA_form = DTMLFile('resources/add', globals())
 
 
 def add_MongoDBA(self, id, title='', REQUEST=None):

@@ -4,7 +4,7 @@
 from logging import getLogger
 
 from AccessControl.SecurityInfo import ClassSecurityInfo
-from Globals import InitializeClass
+from AccessControl.class_init import InitializeClass
 
 from shared import connection_permission
 

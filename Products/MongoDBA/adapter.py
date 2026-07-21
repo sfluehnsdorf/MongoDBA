@@ -4,7 +4,8 @@
 from logging import getLogger
 
 from AccessControl.SecurityInfo import ClassSecurityInfo
-from Globals import DTMLFile, InitializeClass
+from AccessControl.class_init import InitializeClass
+from App.special_dtml import DTMLFile
 
 from shared import configuration_permission
 
@@ -33,7 +34,7 @@ class Adapter():
 
     security.declareProtected(configuration_permission, 'adapter_form')
 
-    adapter_form = DTMLFile('adapter', globals())
+    adapter_form = DTMLFile('resources/adapter', globals())
 
     # ------------------------------------------------------------------------
 

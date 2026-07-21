@@ -1,9 +1,9 @@
-# =============================================================================
+"""MongoDB Adapter - Cursor."""
 
 
 from AccessControl import ClassSecurityInfo
 from AccessControl.ZopeGuards import guard
-from Globals import InitializeClass
+from AccessControl.class_init import InitializeClass
 from pymongo.cursor import Cursor
 
 
@@ -11,10 +11,11 @@ from pymongo.cursor import Cursor
 
 
 def next(self):
-    """Wrapper function guarding each iterator result.
+    """Wrap function with guard for each iterator result.
 
     This is the same function as AccessControl.ZopeGuards.SafeIter.next but I
-    couldn't just assign it, hence the duplication."""
+    couldn't just assign it, hence the duplication.
+    """
     ob = self._next()
     if self.container:
         guard(self.container, ob)
@@ -25,10 +26,11 @@ def next(self):
 
 
 def set_container(self, container):
-    """Setter for container to guard items against in next() function.
+    """Set container to guard items against in next() function.
 
     As the Cursor is created without any knowledge of Zope, we need to specify
-    the Zope based container for the cursor at a later time."""
+    the Zope based container for the cursor at a later time.
+    """
     self.container = container
 
 
@@ -37,9 +39,6 @@ def set_container(self, container):
 
 def patch_cursor():
     """Apply patches to pymongo's Cursor to make it accessible from Zope."""
-
-    # -----------------------------------------------
-
     # Save the Cursor's next() function under a different name.
     Cursor._next = Cursor.next
 

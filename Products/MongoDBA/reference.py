@@ -2,7 +2,8 @@
 
 
 from AccessControl.SecurityInfo import ClassSecurityInfo
-from Globals import DTMLFile, InitializeClass
+from AccessControl.class_init import InitializeClass
+from App.special_dtml import DTMLFile
 
 from shared import configuration_permission
 
@@ -25,7 +26,7 @@ class Reference(object):
 
     security.declareProtected(configuration_permission, 'reference_form')
 
-    reference_form = DTMLFile('reference', globals())
+    reference_form = DTMLFile('resources/reference', globals())
 
 
 InitializeClass(Reference)

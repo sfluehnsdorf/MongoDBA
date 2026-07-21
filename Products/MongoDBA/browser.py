@@ -2,7 +2,8 @@
 
 
 from AccessControl.SecurityInfo import ClassSecurityInfo
-from Globals import DTMLFile, InitializeClass
+from AccessControl.class_init import InitializeClass
+from App.special_dtml import DTMLFile
 
 from shared import configuration_permission
 
@@ -25,7 +26,7 @@ class Browser(object):
 
     security.declareProtected(configuration_permission, 'browser_form')
 
-    browser_form = DTMLFile('browser', globals())
+    browser_form = DTMLFile('resources/browser', globals())
 
 
 InitializeClass(Browser)

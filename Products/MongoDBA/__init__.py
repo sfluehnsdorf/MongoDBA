@@ -23,5 +23,5 @@ def initialize(context):
         legacy=(
             ('add_MongoDBA', add_MongoDBA),
         ),
-        icon='%s/icon.png' % dirname(__file__)
+        icon='%s/resources/icon.png' % dirname(__file__)
     )
