@@ -4,7 +4,9 @@
 from os.path import dirname
 
 from cursor import patch_cursor
-from MongoDBA import MongoDBA, add_MongoDBA, add_MongoDBA_form
+from MongoDBA import MongoDBA
+from MongoDBA import add_MongoDBA
+from MongoDBA import add_MongoDBA_form
 
 
 # =============================================================================

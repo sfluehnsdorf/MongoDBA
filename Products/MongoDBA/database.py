@@ -4,7 +4,9 @@
 from AccessControl.SecurityInfo import ClassSecurityInfo
 from AccessControl.class_init import InitializeClass
 
-from shared import configuration_permission, connection_permission
+from shared import configuration_permission
+from shared import connection_permission
+from shared import connection_permission
 
 
 # =============================================================================
@@ -101,7 +103,7 @@ class Database(object):
 
     # ------------------------------------------------------------------------
 
-    security.declareProtected(connection_permission, 'get_database')
+    security.declareProtected(retrieval_permission, 'get_database')
 
     def get_database(self):
         """Return the Database or None."""

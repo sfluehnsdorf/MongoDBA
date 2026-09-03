@@ -4,7 +4,9 @@
 from AccessControl.SecurityInfo import ClassSecurityInfo
 from AccessControl.class_init import InitializeClass
 
-from shared import configuration_permission, connection_permission
+from shared import configuration_permission
+from shared import connection_permission
+from shared import retrieval_permission
 
 
 # =============================================================================
@@ -101,7 +103,7 @@ class Collection(object):
 
     # ------------------------------------------------------------------------
 
-    security.declareProtected(connection_permission, 'get_collection')
+    security.declareProtected(retrieval_permission, 'get_collection')
 
     def get_collection(self):
         """."""
